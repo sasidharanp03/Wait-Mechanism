@@ -1,0 +1,98 @@
+       implicit Mechanism
+
+  package sasi;
+import java.time.Duration;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
+
+
+
+public class Waitmechanism {
+
+	public static void main(String[] args) throws InterruptedException {
+		WebDriver browser=new ChromeDriver();
+		browser.manage().timeouts().implicitlyWait(Duration.ofSeconds(15));
+		browser.manage().window().maximize();
+		browser.get("https://www.hyrtutorials.com/p/waits-demo.html");
+		browser.findElement(By.id("btn2")).click();
+		browser.findElement(By.id("txt2")).sendKeys("hello");
+		
+		
+
+		
+
+	}
+}
+   Explicit Mechanism
+
+		package sasi;
+import java.time.Duration;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.WebElement;
+
+public class ExplicitWaitmechanism {
+	public static void main(String[] args) throws InterruptedException {
+				WebDriver browser=new ChromeDriver();
+		        WebDriverWait wait = new WebDriverWait(browser, Duration.ofSeconds(10));
+				browser.manage().window().maximize();
+				browser.get("https://www.hyrtutorials.com/p/waits-demo.html");
+				browser.findElement(By.id("btn2")).click();
+				//browser.findElement(By.id("txt2")).sendKeys("hello");
+				WebElement textbox2 = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("txt2")));
+				textbox2.sendKeys("hello");
+			}
+	
+}
+
+                 Fluent Mechanism
+
+
+package sasi;
+
+import java.time.Duration;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.support.ui.Wait;
+import org.openqa.selenium.support.ui.FluentWait;
+
+
+public class FluentWaitmechanism {
+
+	public static void main(String[] args) throws InterruptedException {
+		WebDriver browser=new ChromeDriver();
+       Wait<WebDriver> wait =new FluentWait<WebDriver>(browser)
+			   .withTimeout(Duration.ofSeconds(10))
+			   .pollingEvery(Duration.ofSeconds(2))
+			   .ignoring(NoSuchElementException.class);
+		browser.manage().window().maximize();
+		browser.get("https://www.hyrtutorials.com/p/waits-demo.html");
+		browser.findElement(By.id("btn2")).click();
+		WebElement textbox2 = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("txt2")));
+		textbox2.sendKeys("hello");
+	}
+}	
+	
+	
+	   
+	
+	
+	
+	
+	
+
+	
+	   
+	
+	
+
+
+
